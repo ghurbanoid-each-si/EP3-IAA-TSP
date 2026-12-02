@@ -1,7 +1,14 @@
 #Explique o algoritmo.  Apresente links para as referências que usou.
 
-O algoritmo de Christofides é um algoritmo para encontrar soluções aproximadas para o problema do caixeiro-viajante, nos casos em que as distâncias formam um espaço métrico (são simétricas e obedecem a desigualdade triangular).[1] É um algoritmo de aproximação que garante que suas soluções estão a um fator máximo de 3/2 do tamanho da solução ótima. Seu nome vem do autor Nicos Christofides, que publicou o algoritmo em 1976.[2] Até 2017 esta é a melhor razão de proximação já comprovada para o problema do caixeiro viajante em espaços métricos, embora  aproximações melhores sejam conhecidas para alguns casos especiais.
-Seja G = (V,w) uma instância do problema do caixeiro viajante. Isto é, G é um grafo completo com o conjunto de vértices V, e a função w atribui um peso (valor real não-negativo) a cada aresta de G. De acordo com a desigualdade triangular, para três vértices u, v e x quaisquer, é válido dizer que w(uv) + w(vx) ≥ w(ux).
+*Algoritmo de Christofides*
+
+O Algoritmo de Christofides é um algoritmo para encontrar soluções aproximadas para o problema do caixeiro-viajante, nos casos em que as distâncias formam um espaço métrico (são simétricas e obedecem a desigualdade triangular).[1]
+É um algoritmo de aproximação que garante que suas soluções estão a um fator máximo de 3/2 do tamanho da solução ótima.
+
+Seu nome vem do autor Nicos Christofides, que publicou o algoritmo em 1976.[2] Até 2017 esta é a melhor razão de proximação já comprovada para o problema do caixeiro viajante em espaços métricos, embora  aproximações melhores sejam conhecidas para alguns casos especiais.
+
+Seja G = (V,w) uma instância do problema do caixeiro viajante. Isto é, G é um grafo completo com o conjunto de vértices V, e a função w atribui um peso (valor real não-negativo) a cada aresta de G.
+De acordo com a desigualdade triangular, para três vértices u, v e x quaisquer, é válido dizer que w(uv) + w(vx) ≥ w(ux).
 
 O algoritmo pode ser descrito em pseudocódigo da seguinte forma.
 
@@ -12,8 +19,22 @@ O algoritmo pode ser descrito em pseudocódigo da seguinte forma.
 5-Formar um circuito Euleriano em H.
 6-Transformar o circuito encontrado na etapa anterior em um circuito Hamiltoniano, ignorando vértices repetidos.
 
-Links utilizados de referência
+*Algoritm para o TSP usando _Branch and Bound_*
+
+O *Branch and Bound* é um método exato para resolver o Problema do Caixeiro Viajante (PCV), explorando sistematicamente o espaço de soluções por meio de ramificações e descartando caminhos que não podem superar a melhor solução completa já conhecida.
+
+Introduzido por A. H. Land e A. G. Doig (1960) para programação inteira e adaptado especificamente ao PCV por John D. C. Little et al. (1963), o método evoluiu com técnicas mais eficientes de cálculo de limites e abordagens híbridas modernas (aplicadas, por exemplo, em sequenciamento de DNA e dobramento de proteínas).
+
+A lógica do algoritmo para o PCV segue estas etapas:
+
+1. Inicializar: Partir de um nó inicial e calcular um limite inferior (LI) inicial para estimar o custo mínimo do ciclo.
+2. Ramificar: Criar ramos para os nós não visitados a partir do nó atual com menor limite inferior, atualizando o custo e o limite de cada ramo.
+3. Podar: Descartar as ramificações cujo limite inferior ultrapasse o menor limite ou o melhor custo já encontrado.
+4. Repetir: Expandir os ramos promissores e podar os inviáveis até que todos os nós sejam visitados e o ciclo retorne ao nó inicial.
+5. Concluir: Selecionar o ciclo hamiltoniano completo de menor custo total como a solução ótima.
+
 
 https://en.wikipedia.org/wiki/Christofides_algorithm
-https://compgeek.co.in/christofides-algorithm/#google_vignette
+https://compgeek.co.in/christofides-algorithm/
+https://compgeek.co.in/travelling-salesman-problem/
 https://docs.ufpr.br/~volmir/PO_II/A_7_TSP.pdf
